@@ -256,6 +256,21 @@
       font-weight: 700; font-size: 14px;
       text-transform: uppercase; letter-spacing: 0.06em;
     }
+
+    /* --- Added: name field --- */
+    .name-field { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+    .name-field label { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+    .name-field input {
+      font-size: 15px; font-family: var(--font);
+      padding: 10px 12px;
+      color: var(--color-text-primary);
+      background: var(--color-bg-primary);
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: var(--radius-md);
+    }
+    .name-field input:focus { outline: 2px solid var(--color-border-info); outline-offset: 1px; }
+    .name-field input:disabled { opacity: 0.6; }
+    .name-field input.error { border-color: var(--color-border-danger); }
   </style>
 </head>
 <body>
@@ -269,6 +284,10 @@
       <div class="header-right"></div>
     </div>
     <div class="content">
+      <div class="name-field" style="margin-bottom:28px;">
+        <label for="examinee-name">Enter your name to begin</label>
+        <input type="text" id="examinee-name" placeholder="e.g. Brendo" maxlength="60" autocomplete="off" />
+      </div>
       <div class="page-label">Welcome</div>
       <div class="page-title">Test instructions</div>
       <div class="page-subtitle">Please read the following instructions carefully before beginning the test.</div>
@@ -313,11 +332,19 @@
       <div class="page-label">Part 1</div>
       <div class="page-title">About you and familiar topics</div>
       <div class="countdown-notice" style="margin-bottom:16px; display:inline-flex;"><i class="ti ti-volume"></i> &nbsp;Please read each question aloud before giving your answer.</div>
+      <div class="question-group-label" style="margin-top:4px;">Topic 1: Fruits and Vegetables</div>
       <ul class="questions-list">
-        <li class="question-item"><div class="question-num">Question 1</div>What games are popular in your country? <span style="color:var(--color-text-tertiary)">[Why?]</span></li>
-        <li class="question-item"><div class="question-num">Question 2</div>Do you play any games? <span style="color:var(--color-text-tertiary)">[Why/Why not?]</span></li>
-        <li class="question-item"><div class="question-num">Question 3</div>How do people learn to play games in your country?</li>
-        <li class="question-item"><div class="question-num">Question 4</div>Do you think it's important for people to play games? <span style="color:var(--color-text-tertiary)">[Why/Why not?]</span></li>
+        <li class="question-item"><div class="question-num">Question 1</div>Do you like fruits and vegetables? <span style="color:var(--color-text-tertiary)">What fruits and vegetables are popular in your country?</span></li>
+        <li class="question-item"><div class="question-num">Question 2</div>Why are fruits and vegetables so good for people? </li>
+        <li class="question-item"><div class="question-num">Question 3</div>How can we get young people to eat more fruits and vegetables? </li>
+        <li class="question-item"><div class="question-num">Question 4</div>Do you think you could ever be a vegetarian? <span style="color:var(--color-text-tertiary)">[Why/Why not?]</span></li>
+      </ul>
+      <div class="question-group-label">Topic 2: The Weather</div>
+      <ul class="questions-list">
+        <li class="question-item"><div class="question-num">Question 5</div>What are the typical seasonal weather conditions in your country?</li>
+        <li class="question-item"><div class="question-num">Question 6</div>How do you think weather can affect people's moods?</li>
+        <li class="question-item"><div class="question-num">Question 7</div>Do you feel weather patterns are changing nowadays?<span style="color:var(--color-text-tertiary)">[Why?]</span></li>
+        <li class="question-item"><div class="question-num">Question 8</div>What do people like to do in your country when it's raining?</li>
       </ul>
     </div>
   </div>
@@ -365,14 +392,14 @@
       <div class="page-title">Task card</div>
       <div class="countdown-notice" style="margin-bottom:16px; display:inline-flex;"><i class="ti ti-volume"></i> &nbsp;Please read the cue card aloud before giving your response.</div>
       <div class="cue-card">
-        <div class="cue-card-title">Describe something you did that was new or exciting.</div>
+        <div class="cue-card-title">Describe your ideal car.</div>
         <div class="cue-card-prompt">You should say:</div>
         <ul>
-          <li>What you did</li>
-          <li>Where and when you did this</li>
-          <li>Who you shared the activity with</li>
+          <li>what kind of car you'd like</li>
+          <li>what special features you'd like it to have</li>
+          <li>where you'd like to travel in it</li>
         </ul>
-        <div class="cue-card-explain">And explain why this activity was new or exciting for you.</div>
+        <div class="cue-card-explain">And explain why it would be your ideal car.</div>
       </div>
     </div>
   </div>
@@ -417,17 +444,19 @@
       <div class="page-label">Part 3</div>
       <div class="page-title">Discussion questions</div>
       <div class="countdown-notice" style="margin-bottom:16px; display:inline-flex;"><i class="ti ti-volume"></i> &nbsp;Please read each question aloud before giving your answer.</div>
-      <div class="question-group-label">Doing new things</div>
+      <div class="question-group-label">The Advantages and Disadvantages of Cars</div>
       <ul class="questions-list">
-        <li class="question-item"><div class="question-num">Question 1</div>Why do you think some people like doing new things?</li>
-        <li class="question-item"><div class="question-num">Question 2</div>What problems can people have when they try new activities for the first time?</li>
-        <li class="question-item"><div class="question-num">Question 3</div>Do you think it's best to do new things on your own or with other people? Why?</li>
+        <li class="question-item"><div class="question-num">Question 1</div>What are some of the advantages and disadvantages of owning a car?</li>
+        <li class="question-item"><div class="question-num">Question 2</div>Do you think cars should be banned from city centers? <span style="color:var(--color-text-tertiary)">[Why/Why not?]</span></li>
+        <li class="question-item"><div class="question-num">Question 3</div>What other measures can governments introcude to stop people from using cars so much?</li>
+        <li class="question-item"><div class="question-num">Question 4</div>How do you feel that cars will be improved over the next 50 years?</li>
       </ul>
-      <div class="question-group-label">Learning new things</div>
+      <div class="question-group-label">Driving and the Law</div>
       <ul class="questions-list">
-        <li class="question-item"><div class="question-num">Question 4</div>What kinds of things do children learn to do when they are very young? How important are these things?</li>
-        <li class="question-item"><div class="question-num">Question 5</div>Do you think children and adults learn to do new things in the same way? How is their learning style different?</li>
-        <li class="question-item"><div class="question-num">Question 6</div>Some people say that it is more important to be able to learn new things now than it was in the past. Do you agree or disagree? Why?</li>
+        <li class="question-item"><div class="question-num">Question 5</div>At what age should people be allowed to start driving and what age should they stop?<span style="color:var(--color-text-tertiary)">[Why?]</span></li>
+        <li class="question-item"><div class="question-num">Question 6</div>What are the laws like regarding driving speeds in your country?</li>
+        <li class="question-item"><div class="question-num">Question 7</div>What laws does your country have about driving and alcohol?</li>
+        <li class="question-item"><div class="question-num">Question 8</div>Do you feel there should be a law about how long one can drive without stopping?</li>
       </ul>
     </div>
   </div>
@@ -442,7 +471,7 @@
     <div class="congrats-wrap">
       <i class="ti ti-circle-check congrats-icon"></i>
       <div class="congrats-title">Well done! You've completed the speaking test.</div>
-      <div class="congrats-body">All three parts are now finished. You may now leave the cubicle. Please download your recordings below and rename each file using the format:<br><br><strong style="color:var(--color-text-primary)">"Teacher Name - Part 1"</strong><br><span style="font-size:13px">e.g. Brendo - Part 1, Brendo - Part 2, Brendo - Part 3</span></div>
+      <div class="congrats-body">All three parts are now finished. You may now leave the cubicle. Please download your recordings below. Each file will be saved with your name, for example:<br><br><strong style="color:var(--color-text-primary)" id="file-example">Name - Part 1</strong></div>
       <div class="downloads-section">
         <div class="downloads-label">Your recordings</div>
         <div class="download-item">
@@ -470,10 +499,27 @@
   let savedBlobs = {};
   let allTimers = {};
   let micStream = null;
+  let examineeName = '';
+  const partLabels = { 2: 'Part 1', 4: 'Part 2', 6: 'Part 3' };
+
+  function safeName() {
+    return examineeName.replace(/[\\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
+  }
 
   async function requestMicAndStart() {
     const btn = document.getElementById('btn-start');
     const status = document.getElementById('mic-status');
+    const nameInput = document.getElementById('examinee-name');
+    examineeName = nameInput.value;
+    if (!safeName()) {
+      nameInput.classList.add('error');
+      nameInput.focus();
+      status.className = 'mic-status denied';
+      status.innerHTML = '<i class="ti ti-circle-x"></i> Please enter your name before starting the test.';
+      return;
+    }
+    nameInput.classList.remove('error');
+    nameInput.disabled = true;
     btn.disabled = true;
     status.innerHTML = '<i class="ti ti-loader"></i> Requesting microphone access…';
     try {
@@ -483,6 +529,7 @@
       setTimeout(() => goToPage(2), 800);
     } catch (e) {
       btn.disabled = false;
+      nameInput.disabled = false;
       status.className = 'mic-status denied';
       status.innerHTML = '<i class="ti ti-circle-x"></i> Microphone access denied. Please allow microphone access in your browser settings and try again.';
     }
@@ -510,7 +557,15 @@
     if (n === 2) setupPage2();
     if (n === 4) setupPage4();
     if (n === 6) setupPage6();
+    if (n === 7) {
+      const ex = document.getElementById('file-example');
+      if (ex) ex.textContent = safeName() + ' - Part 1';
+    }
   }
+
+  document.getElementById('examinee-name').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') requestMicAndStart();
+  });
 
   function nextFromPart(from, to) {
     clearTimers(from);
@@ -536,6 +591,7 @@
         const dlEl = document.getElementById('dl-' + page);
         if (dlEl) {
           dlEl.href = URL.createObjectURL(blob);
+          dlEl.download = safeName() + ' - ' + partLabels[page] + '.webm';
           dlEl.classList.remove('unavailable');
         }
       };
