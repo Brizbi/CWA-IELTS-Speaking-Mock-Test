@@ -243,8 +243,8 @@
         <ul>
           <li>You will be asked questions about yourself, your home, work or studies, and other familiar topics.</li>
           <li>Please read each question aloud before giving your answer.</li>
-          <li>You will be given a total of 6 minutes to complete Part 1.</li>
-          <li>If you finish before the 6 minutes are up, please click the Next button to move to the next part.</li>
+          <li>You will be given a total of 5 minutes to complete Part 1.</li>
+          <li>If you finish before the 5 minutes are up, please click the Next button to move to the next part.</li>
         </ul>
       </div>
     </div>
@@ -265,7 +265,7 @@
       <span class="header-title">Part 1 — Questions</span>
       <div class="header-right">
         <span class="rec-dot" id="rec2"></span>
-        <span class="timer-badge" id="timer2">6:00</span>
+        <span class="timer-badge" id="timer2">5:00</span>
         <button class="btn-next" onclick="nextFromPart(2, 3)">Next <i class="ti ti-arrow-right"></i></button>
       </div>
     </div>
@@ -306,7 +306,7 @@
           <li>You will see a task card (cue card) with a specific topic and several prompt questions.</li>
           <li>You have exactly 1 minute to prepare and make notes.</li>
           <li>Please read the cue card aloud before giving your response.</li>
-          <li>This is followed by up to 4 minutes of speaking time.</li>
+          <li>This is followed by up to 2 minutes of speaking time.</li>
         </ul>
       </div>
     </div>
@@ -319,7 +319,7 @@
       <span class="header-title">Part 2 — Cue Card</span>
       <div class="header-right">
         <span class="rec-dot" id="rec4"></span>
-        <span class="timer-badge" id="timer4" style="display:none">4:00</span>
+        <span class="timer-badge" id="timer4" style="display:none">2:00</span>
         <span class="timer-badge prep" id="prepbadge4">Prep: 1:00</span>
         <button class="btn-next" onclick="nextFromPart(4, 5)">Next <i class="ti ti-arrow-right"></i></button>
       </div>
@@ -360,7 +360,7 @@
         <ul>
           <li>You will be asked a broader range of questions based on the topic you discussed in Part 2.</li>
           <li>Please read each question aloud before giving your answer.</li>
-          <li>You are given a total of 6 minutes to complete this part.</li>
+          <li>You are given a total of 5 minutes to complete this part.</li>
         </ul>
       </div>
     </div>
@@ -373,7 +373,7 @@
       <span class="header-title">Part 3 — Discussion</span>
       <div class="header-right">
         <span class="rec-dot" id="rec6"></span>
-        <span class="timer-badge" id="timer6">6:00</span>
+        <span class="timer-badge" id="timer6">5:00</span>
         <button class="btn-next" onclick="nextFromPart(6, 7)">Next <i class="ti ti-arrow-right"></i></button>
       </div>
     </div>
@@ -551,7 +551,7 @@
         statusEl.innerHTML = '<i class="ti ti-microphone"></i> Recording in progress…';
         startRecording(2).then(mr => {
           if (!mr) { statusEl.innerHTML = '<i class="ti ti-microphone-off"></i> Microphone access denied.'; recDot.classList.remove('visible'); return; }
-          runTimer(2, timerEl, 6 * 60, () => {
+          runTimer(2, timerEl, 5 * 60, () => {
             stopRecording(2);
             statusEl.innerHTML = '<i class="ti ti-check"></i> Recording complete.';
           });
@@ -590,7 +590,7 @@
             statusEl.innerHTML = '<i class="ti ti-microphone"></i> Now speaking — recording in progress…';
             startRecording(4).then(mr => {
               if (!mr) { statusEl.innerHTML = '<i class="ti ti-microphone-off"></i> Microphone access denied.'; recDot.classList.remove('visible'); return; }
-              runTimer(4, timerEl, 4 * 60, () => {
+              runTimer(4, timerEl, 2 * 60, () => {
                 stopRecording(4);
                 statusEl.innerHTML = '<i class="ti ti-check"></i> Recording complete.';
               });
@@ -620,7 +620,7 @@
         statusEl.innerHTML = '<i class="ti ti-microphone"></i> Recording in progress…';
         startRecording(6).then(mr => {
           if (!mr) { statusEl.innerHTML = '<i class="ti ti-microphone-off"></i> Microphone access denied.'; recDot.classList.remove('visible'); return; }
-          runTimer(6, timerEl, 6 * 60, () => {
+          runTimer(6, timerEl, 5 * 60, () => {
             stopRecording(6);
             statusEl.innerHTML = '<i class="ti ti-check"></i> Recording complete.';
           });
